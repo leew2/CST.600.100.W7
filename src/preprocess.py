@@ -17,7 +17,8 @@ def preprocess_data():
     print("-"*50+"\nPostprocessed Data Summary:")
     data_summary(X, y)
 
-    model_handler(x_train=X_train, y_train=y_train, x_test=X_test, y_test=y_test)
+    eval = model_handler(x_train=X_train, y_train=y_train, x_test=X_test, y_test=y_test)
+    return eval
 
 # End of preprocess_data function -----------------------------------------------------------------------
 

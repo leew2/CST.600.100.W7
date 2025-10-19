@@ -4,9 +4,11 @@ from evaluate import evaluate_model
 
 def model_handler(x_train, y_train, x_test, y_test):
     models = [base_model(), bagging_model(), boosting_model()]
+    eval = []
     for model, name in models:
         model.fit(x_train, y_train)
-        evaluate_model(model, name, x_test, y_test)
+        eval.append(evaluate_model(model, name, x_test, y_test))
+    return eval
 
 def base_model():
     name = "Decision Tree Classifier"
