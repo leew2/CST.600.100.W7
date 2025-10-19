@@ -29,7 +29,7 @@ def evaluation_comparison(eval):
                     "F1 Score":rotated["Decision Tree Classifier"]["F1 Score"]-rotated["Bagging Classifier"]["F1 Score"],
                     "Confusion Matrix": [{"TP":rotated["Decision Tree Classifier"]["Confusion Matrix"][0][0]-rotated["Bagging Classifier"]["Confusion Matrix"][0][0],
                                        "FP":rotated["Decision Tree Classifier"]["Confusion Matrix"][0][1]-rotated["Bagging Classifier"]["Confusion Matrix"][0][1],},
-                                       {"\nTN":rotated["Decision Tree Classifier"]["Confusion Matrix"][1][1]-rotated["Bagging Classifier"]["Confusion Matrix"][1][1],
+                                       {"TN":rotated["Decision Tree Classifier"]["Confusion Matrix"][1][1]-rotated["Bagging Classifier"]["Confusion Matrix"][1][1],
                                        "FN":rotated["Decision Tree Classifier"]["Confusion Matrix"][1][0]-rotated["Bagging Classifier"]["Confusion Matrix"][1][0]}]
                     },
                     "Base vs Boosting": {
