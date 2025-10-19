@@ -6,7 +6,7 @@ import numpy as np
 
 def preprocess_data():
     X, y = load_data()
-    print("Initial Data Summary:")
+    print("Preprocessing Data Summary:")
     data_summary(X, y)
 
     X, y = remove_missing_values(X, y)
@@ -14,7 +14,7 @@ def preprocess_data():
     X = normalize_data(X)
     y = encode_labels(y)
     X_train, X_test, y_train, y_test = split_data(X, y)
-    print("Preprocessed Data Summary:")
+    print("-"*50+"\nPostprocessed Data Summary:")
     data_summary(X, y)
 
     model_handler(x_train=X_train, y_train=y_train, x_test=X_test, y_test=y_test)
@@ -22,7 +22,7 @@ def preprocess_data():
 # End of preprocess_data function -----------------------------------------------------------------------
 
 def data_summary(x, y):
-    print(f"{x}\n{y}\nData shape: {np.asarray(x).shape}, Labels shape: {np.asarray(y).shape}")
+    print(f"{x}\n{y}\nData shape: {np.asarray(x).shape}, Labels shape: {np.asarray(y).shape}"+ "\n"+"-"*50)
 
 def remove_outliers(X, y):
     z_scores = np.abs(stats.zscore(X))
@@ -51,3 +51,5 @@ def remove_missing_values(X, y):
 def split_data(X, y, test_size=0.2):
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=test_size, random_state=42)
     return X_train, X_test, y_train, y_test
+
+
