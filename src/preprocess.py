@@ -1,6 +1,7 @@
-
+from sklearn.model_selection import train_test_split
 from scipy import stats
 from data_load import load_data
+from model import model_handler
 import numpy as np
 
 def preprocess_data():
@@ -12,16 +13,16 @@ def preprocess_data():
     X, y = remove_outliers(X, y)
     X = normalize_data(X)
     y = encode_labels(y)
-
+    X_train, X_test, y_train, y_test = split_data(X, y)
     print("Preprocessed Data Summary:")
     data_summary(X, y)
-    return X, y
 
-    return X, y
+    model_handler(x_train=X_train, y_train=y_train, x_test=X_test, y_test=y_test)
+
+# End of preprocess_data function -----------------------------------------------------------------------
 
 def data_summary(x, y):
     print(f"{x}\n{y}\nData shape: {np.asarray(x).shape}, Labels shape: {np.asarray(y).shape}")
-
 
 def remove_outliers(X, y):
     z_scores = np.abs(stats.zscore(X))
@@ -46,3 +47,7 @@ def remove_missing_values(X, y):
     X_cleaned = X[mask]
     y_cleaned = y[mask]
     return X_cleaned, y_cleaned
+
+def split_data(X, y, test_size=0.2):
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=test_size, random_state=42)
+    return X_train, X_test, y_train, y_test
